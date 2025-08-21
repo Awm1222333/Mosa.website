@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors - Knowledge and trust, Afghan sky inspiration */
+  --color-primary: #4A90E2; /* blue-500 */
+  --color-primary-50: #EBF4FD; /* blue-50 */
+  --color-primary-100: #D1E7FA; /* blue-100 */
+  --color-primary-200: #A3CEF5; /* blue-200 */
+  --color-primary-300: #75B5F0; /* blue-300 */
+  --color-primary-400: #5CA2E6; /* blue-400 */
+  --color-primary-500: #4A90E2; /* blue-500 */
+  --color-primary-600: #3B73B5; /* blue-600 */
+  --color-primary-700: #2C5688; /* blue-700 */
+  --color-primary-800: #1D395B; /* blue-800 */
+  --color-primary-900: #0E1C2E; /* blue-900 */
+
+  /* Secondary Colors - Growth and Islamic green heritage */
+  --color-secondary: #7ED321; /* green-500 */
+  --color-secondary-50: #F4FDE4; /* green-50 */
+  --color-secondary-100: #E8FBC8; /* green-100 */
+  --color-secondary-200: #D1F791; /* green-200 */
+  --color-secondary-300: #BAF35A; /* green-300 */
+  --color-secondary-400: #A3EF23; /* green-400 */
+  --color-secondary-500: #7ED321; /* green-500 */
+  --color-secondary-600: #65A91A; /* green-600 */
+  --color-secondary-700: #4C7F14; /* green-700 */
+  --color-secondary-800: #33550D; /* green-800 */
+  --color-secondary-900: #1A2B07; /* green-900 */
+
+  /* Accent Colors - Celebration and achievement moments */
+  --color-accent: #F5A623; /* orange-500 */
+  --color-accent-50: #FEF7E6; /* orange-50 */
+  --color-accent-100: #FDEFC8; /* orange-100 */
+  --color-accent-200: #FBDF91; /* orange-200 */
+  --color-accent-300: #F9CF5A; /* orange-300 */
+  --color-accent-400: #F7BF23; /* orange-400 */
+  --color-accent-500: #F5A623; /* orange-500 */
+  --color-accent-600: #C4851C; /* orange-600 */
+  --color-accent-700: #936415; /* orange-700 */
+  --color-accent-800: #62420E; /* orange-800 */
+  --color-accent-900: #312107; /* orange-900 */
+
+  /* Background Colors */
+  --color-background: #FFFFFF; /* white */
+  --color-surface: #F8FAFB; /* gray-50 */
+
+  /* Text Colors */
+  --color-text-primary: #2C3E50; /* slate-700 */
+  --color-text-secondary: #7F8C8D; /* gray-500 */
+
+  /* Status Colors */
+  --color-success: #27AE60; /* emerald-600 */
+  --color-success-50: #ECFDF5; /* emerald-50 */
+  --color-success-100: #D1FAE5; /* emerald-100 */
+  --color-success-500: #27AE60; /* emerald-600 */
+
+  --color-warning: #F39C12; /* amber-500 */
+  --color-warning-50: #FFFBEB; /* amber-50 */
+  --color-warning-100: #FEF3C7; /* amber-100 */
+  --color-warning-500: #F39C12; /* amber-500 */
+
+  --color-error: #E74C3C; /* red-500 */
+  --color-error-50: #FEF2F2; /* red-50 */
+  --color-error-100: #FEE2E2; /* red-100 */
+  --color-error-500: #E74C3C; /* red-500 */
+
+  /* Border Colors */
+  --color-border: #E1E8ED; /* gray-200 */
+  --color-border-light: #F1F5F9; /* slate-100 */
+
+  /* Shadow Colors */
+  --shadow-primary: 0 4px 20px rgba(74, 144, 226, 0.15);
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom utility classes */
+.shadow-primary {
+  box-shadow: var(--shadow-primary);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+.shadow-medium {
+  box-shadow: var(--shadow-medium);
+}
+
+/* Animation utilities */
+.transition-smooth {
+  transition: all 300ms ease-out;
+}
+
+.transition-quick {
+  transition: all 200ms ease-out;
+}
+
+.transition-slow {
+  transition: all 400ms ease-out;
+}
+
+/* 3D Transform utilities */
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Cultural design patterns */
+.border-cultural {
+  border-width: 2px;
+  border-style: solid;
+}
+
+/* Typography enhancements */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Focus states for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+}
+
+/* Hover effects for interactive elements */
+.hover-lift {
+  @apply transition-smooth hover:transform hover:-translate-y-1 hover:shadow-primary;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-primary-600) 100%);
+}
+
+.bg-gradient-secondary {
+  background: linear-gradient(135deg, var(--color-secondary-500) 0%, var(--color-secondary-600) 100%);
+}
+
+.bg-gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent-500) 0%, var(--color-accent-600) 100%);
+}

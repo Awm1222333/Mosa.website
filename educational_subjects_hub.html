@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>د تعلیمي مضامینو مرکز - Mosa Teach</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(180deg); }
+        }
+        
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(80px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(74, 144, 226, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(74, 144, 226, 0.6); }
+        }
+        
+        @keyframes grow-tree {
+            0% { transform: scaleY(0); }
+            100% { transform: scaleY(1); }
+        }
+        
+        .floating-element {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .orbiting-element {
+            animation: orbit 15s linear infinite;
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateZ(20px);
+        }
+        
+        .subject-environment {
+            background: linear-gradient(135deg, var(--color-primary-100) 0%, var(--color-surface) 100%);
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #4A90E2, #7ED321, #F5A623) 1;
+        }
+        
+        .progress-tree {
+            animation: grow-tree 2s ease-out;
+            transform-origin: bottom;
+        }
+        
+        .molecular-model {
+            animation: orbit 20s linear infinite;
+        }
+        
+        .geometric-shape {
+            transition: all 0.3s ease;
+        }
+        
+        .geometric-shape:hover {
+            transform: rotate(45deg) scale(1.1);
+        }
+    </style>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmosateach3844back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-white font-inter">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-poppins font-bold text-primary">Mosa Teach</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="3d_interactive_homepage.html" class="text-text-secondary hover:text-primary transition-colors">کور</a>
+                    <a href="educational_subjects_hub.html" class="text-primary font-semibold border-b-2 border-primary pb-1">مضامین</a>
+                    <a href="interactive_projects_gallery.html" class="text-text-secondary hover:text-primary transition-colors">پروژې</a>
+                    <a href="personal_hobbies_center.html" class="text-text-secondary hover:text-primary transition-colors">شوقونه</a>
+                    <a href="mosa_s_wisdom_corner.html" class="text-text-secondary hover:text-primary transition-colors">د موسی ښه خبرې</a>
+                    <a href="student_community_space.html" class="text-text-secondary hover:text-primary transition-colors">ټولنه</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-surface" id="mobile-menu-btn">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-border" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="3d_interactive_homepage.html" class="block py-2 text-text-secondary">کور</a>
+                <a href="educational_subjects_hub.html" class="block py-2 text-primary font-semibold">مضامین</a>
+                <a href="interactive_projects_gallery.html" class="block py-2 text-text-secondary">پروژې</a>
+                <a href="personal_hobbies_center.html" class="block py-2 text-text-secondary">شوقونه</a>
+                <a href="mosa_s_wisdom_corner.html" class="block py-2 text-text-secondary">د موسی ښه خبرې</a>
+                <a href="student_community_space.html" class="block py-2 text-text-secondary">ټولنه</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Mosa's Welcome -->
+    <section class="relative pt-24 pb-16 bg-gradient-primary overflow-hidden">
+        <!-- Floating Educational Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Floating Molecules -->
+            <div class="absolute top-20 left-10 molecular-model">
+                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
+                    <div class="w-6 h-6 bg-white rounded-full"></div>
+                </div>
+            </div>
+            
+            <!-- Mathematical Symbols -->
+            <div class="absolute top-32 right-20 floating-element" style="animation-delay: 1s;">
+                <div class="w-14 h-14 bg-accent rounded-lg flex items-center justify-center text-white font-bold text-xl transform rotate-12">∑</div>
+            </div>
+            
+            <!-- Computer Code -->
+            <div class="absolute bottom-32 left-20 floating-element" style="animation-delay: 2s;">
+                <div class="w-16 h-16 bg-primary-200 rounded-xl flex items-center justify-center">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 4l-6 8 6 8h2l-6-8 6-8H8zm8 0l6 8-6 8h-2l6-8-6-8h2z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <!-- Mosa's Portrait -->
+                <div class="mb-8">
+                    <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-white shadow-primary" style="animation: pulse-glow 3s ease-in-out infinite;">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2940&auto=format&fit=crop" alt="Mosa - Educational Mentor" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl font-poppins font-bold text-white mb-4">
+                    د تعلیمي مضامینو کائنات
+                </h1>
+                <p class="text-xl text-white/90 mb-8 max-w-3xl mx-auto">
+                    هره مضمون یو ځانګړی نړۍ ده چې د موسی د ښوونې فلسفې له مخې جوړه شوې
+                </p>
+                
+                <!-- Video Introduction Button -->
+                <button class="bg-white text-primary px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-surface transition-all duration-300 hover:scale-105 shadow-medium mb-8">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <span>د موسی د مضامینو پیژندنه</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subject Environments Grid -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Science Lab Environment -->
+                <div class="subject-environment rounded-3xl p-8 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-start space-x-6 mb-8">
+                        <div class="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 2v2H7v2h2v2h2V6h2V4h-2V2H9zm0 8H7v2h2v-2zm4 0v2h2v-2h-2zm-4 4H7v2h2v-2zm4 0v2h2v-2h-2z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-poppins font-bold text-text-primary mb-3">د ساینس لابراتوار</h3>
+                            <p class="text-text-secondary mb-4">د تجربو او کشفونو له لارې د طبیعي علومو زده کړه</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive 3D Models Preview -->
+                    <div class="bg-white rounded-2xl p-6 mb-6">
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <div class="molecular-model">
+                                <div class="w-8 h-8 bg-primary rounded-full"></div>
+                            </div>
+                            <div class="molecular-model" style="animation-delay: 0.5s;">
+                                <div class="w-6 h-6 bg-secondary rounded-full"></div>
+                            </div>
+                            <div class="molecular-model" style="animation-delay: 1s;">
+                                <div class="w-10 h-10 bg-accent rounded-full"></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-text-secondary text-center">د اتومونو او مالیکولونو ثلاثي ابعادو ماډلونه</p>
+                    </div>
+                    
+                    <!-- Progress Visualization -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-text-primary">ستاسو پرمختګ</span>
+                            <span class="text-sm text-primary font-bold">۷۵%</span>
+                        </div>
+                        <div class="w-full bg-border rounded-full h-3">
+                            <div class="bg-gradient-primary h-3 rounded-full progress-tree" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Available Topics -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-primary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🧪</div>
+                            <span class="text-xs text-primary font-semibold">کیمیا</span>
+                        </div>
+                        <div class="bg-secondary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🔬</div>
+                            <span class="text-xs text-secondary font-semibold">بیولوژي</span>
+                        </div>
+                        <div class="bg-accent-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">⚡</div>
+                            <span class="text-xs text-accent font-semibold">فزیک</span>
+                        </div>
+                        <div class="bg-primary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🌍</div>
+                            <span class="text-xs text-primary font-semibold">ځمکپوهنه</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition-colors">
+                        لابراتوار ته ننوتل
+                    </button>
+                </div>
+
+                <!-- Math Workshop Environment -->
+                <div class="subject-environment rounded-3xl p-8 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-start space-x-6 mb-8">
+                        <div class="w-16 h-16 bg-gradient-secondary rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 12H9v-2h2v2zm0-4H9V9h2v2zm4 4h-2v-2h2v2zm0-4h-2V9h2v2z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-poppins font-bold text-text-primary mb-3">د ریاضۍ ورکشاپ</h3>
+                            <p class="text-text-secondary mb-4">د اسلامي ریاضي دودونو پر بنسټ هندسي حل لارې</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Geometric Shapes Interactive -->
+                    <div class="bg-white rounded-2xl p-6 mb-6">
+                        <div class="flex items-center justify-center space-x-4 mb-4">
+                            <div class="geometric-shape w-8 h-8 bg-secondary transform rotate-45"></div>
+                            <div class="geometric-shape w-8 h-8 bg-primary rounded-full"></div>
+                            <div class="geometric-shape w-8 h-8 bg-accent" style="clip-path: polygon(50% 0%, 0% 100%, 100% 100%);"></div>
+                            <div class="geometric-shape w-8 h-8 bg-secondary-300" style="clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);"></div>
+                        </div>
+                        <p class="text-sm text-text-secondary text-center">د هندسي شکلونو سره تعامل وکړئ</p>
+                    </div>
+                    
+                    <!-- Progress Visualization -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-text-primary">ستاسو پرمختګ</span>
+                            <span class="text-sm text-secondary font-bold">۸۲%</span>
+                        </div>
+                        <div class="w-full bg-border rounded-full h-3">
+                            <div class="bg-gradient-secondary h-3 rounded-full progress-tree" style="width: 82%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Available Topics -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-secondary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">📐</div>
+                            <span class="text-xs text-secondary font-semibold">هندسه</span>
+                        </div>
+                        <div class="bg-primary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🔢</div>
+                            <span class="text-xs text-primary font-semibold">الجبرا</span>
+                        </div>
+                        <div class="bg-accent-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">📊</div>
+                            <span class="text-xs text-accent font-semibold">احصائیه</span>
+                        </div>
+                        <div class="bg-secondary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">∞</div>
+                            <span class="text-xs text-secondary font-semibold">کیلکولس</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-secondary text-white py-3 rounded-xl font-semibold hover:bg-secondary-600 transition-colors">
+                        ورکشاپ ته ننوتل
+                    </button>
+                </div>
+
+                <!-- Computer Center Environment -->
+                <div class="subject-environment rounded-3xl p-8 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-start space-x-6 mb-8">
+                        <div class="w-16 h-16 bg-gradient-accent rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-poppins font-bold text-text-primary mb-3">د کمپیوټر مرکز</h3>
+                            <p class="text-text-secondary mb-4">د افغانستان د ټیکنالوژۍ سکټور لپاره کوډنګ پروژې</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Code Preview -->
+                    <div class="bg-text-primary rounded-2xl p-6 mb-6">
+                        <div class="text-green-400 font-mono text-sm">
+                            <div class="mb-2">function سلام() {</div>
+                            <div class="ml-4 mb-2">console.log("سلام نړۍ!");</div>
+                            <div>}</div>
+                        </div>
+                        <p class="text-white/60 text-xs mt-3">د پښتو ژبې سره پروګرامنګ</p>
+                    </div>
+                    
+                    <!-- Progress Visualization -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-text-primary">ستاسو پرمختګ</span>
+                            <span class="text-sm text-accent font-bold">۶۸%</span>
+                        </div>
+                        <div class="w-full bg-border rounded-full h-3">
+                            <div class="bg-gradient-accent h-3 rounded-full progress-tree" style="width: 68%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Available Topics -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-accent-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🌐</div>
+                            <span class="text-xs text-accent font-semibold">ویب ډیزاین</span>
+                        </div>
+                        <div class="bg-primary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🐍</div>
+                            <span class="text-xs text-primary font-semibold">پایتون</span>
+                        </div>
+                        <div class="bg-secondary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">📱</div>
+                            <span class="text-xs text-secondary font-semibold">موبایل اپس</span>
+                        </div>
+                        <div class="bg-accent-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🤖</div>
+                            <span class="text-xs text-accent font-semibold">AI بنسټونه</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-accent text-white py-3 rounded-xl font-semibold hover:bg-accent-600 transition-colors">
+                        مرکز ته ننوتل
+                    </button>
+                </div>
+
+                <!-- Language Garden Environment -->
+                <div class="subject-environment rounded-3xl p-8 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-start space-x-6 mb-8">
+                        <div class="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-poppins font-bold text-text-primary mb-3">د ژبو باغ</h3>
+                            <p class="text-text-secondary mb-4">د پښتو ادبیاتو او انګلیسي ژبې د زده کړې ځای</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Language Elements -->
+                    <div class="bg-white rounded-2xl p-6 mb-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">🌸</div>
+                                <p class="text-sm text-primary font-semibold">پښتو شاعري</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-2">📚</div>
+                                <p class="text-sm text-secondary font-semibold">English Stories</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Visualization -->
+                    <div class="mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-semibold text-text-primary">ستاسو پرمختګ</span>
+                            <span class="text-sm text-primary font-bold">۹۱%</span>
+                        </div>
+                        <div class="w-full bg-border rounded-full h-3">
+                            <div class="bg-gradient-primary h-3 rounded-full progress-tree" style="width: 91%;"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Available Topics -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-primary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">📖</div>
+                            <span class="text-xs text-primary font-semibold">پښتو ادب</span>
+                        </div>
+                        <div class="bg-secondary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🗣️</div>
+                            <span class="text-xs text-secondary font-semibold">انګلیسي</span>
+                        </div>
+                        <div class="bg-accent-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">✍️</div>
+                            <span class="text-xs text-accent font-semibold">لیکنه</span>
+                        </div>
+                        <div class="bg-primary-50 rounded-lg p-3 text-center">
+                            <div class="text-2xl mb-1">🎭</div>
+                            <span class="text-xs text-primary font-semibold">ډرامه</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition-colors">
+                        باغ ته ننوتل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaborative Learning Spaces -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د ګډې زده کړې ځایونه
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    د نورو زده کوونکو سره د کشفونو شریکول او د ګروپي کار تجربه
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Study Groups -->
+                <div class="card-3d bg-surface rounded-2xl p-6 hover:shadow-primary transition-all duration-400">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-primary rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A2.996 2.996 0 0 0 17.06 7H16c-.8 0-1.54.37-2.01.99L12 10l-1.99-2.01A2.99 2.99 0 0 0 8 7H6.94c-1.4 0-2.6.99-2.9 2.37L1.5 17H4v6h2v-6h2.5l2-6.5L12 12l1.5-1.5 2 6.5H18v6h2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">د زده کړې ګروپونه</h3>
+                        <p class="text-text-secondary mb-4">د ملګرو سره د مضامینو په اړه بحث او مرسته</p>
+                        <div class="flex justify-center space-x-2 mb-4">
+                            <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Student 1" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <img src="https://images.pixabay.com/photo/2016/11/21/14/53/woman-1845517_1280.jpg" alt="Student 2" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop" alt="Student 3" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-xs font-bold">+۵</div>
+                        </div>
+                        <a href="student_community_space.html" class="inline-block bg-primary text-white px-6 py-2 rounded-lg font-semibold hover:bg-primary-600 transition-colors">
+                            ګډون وکړئ
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project Sharing -->
+                <div class="card-3d bg-surface rounded-2xl p-6 hover:shadow-primary transition-all duration-400">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-secondary rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">د پروژو شریکول</h3>
+                        <p class="text-text-secondary mb-4">خپلې پروژې د نورو سره شریکې کړئ او بیاغوښتنې واخلئ</p>
+                        <div class="bg-white rounded-lg p-3 mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 text-left">
+                                    <p class="text-sm font-semibold text-text-primary">د ساینس پروژه</p>
+                                    <p class="text-xs text-text-secondary">د احمد لخوا</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="interactive_projects_gallery.html" class="inline-block bg-secondary text-white px-6 py-2 rounded-lg font-semibold hover:bg-secondary-600 transition-colors">
+                            شریکول پیل کړئ
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Peer Tutoring -->
+                <div class="card-3d bg-surface rounded-2xl p-6 hover:shadow-primary transition-all duration-400">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 bg-gradient-accent rounded-2xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">د ملګرو ښوونه</h3>
+                        <p class="text-text-secondary mb-4">د نورو زده کوونکو سره د پوښتنو ځوابول او مرسته</p>
+                        <div class="bg-white rounded-lg p-3 mb-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                    <span class="text-sm text-text-primary">آنلاین</span>
+                                </div>
+                                <span class="text-xs text-text-secondary">۱۵ زده کوونکي</span>
+                            </div>
+                        </div>
+                        <a href="student_community_space.html" class="inline-block bg-accent text-white px-6 py-2 rounded-lg font-semibold hover:bg-accent-600 transition-colors">
+                            مرسته وکړئ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Progress Dashboard -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    ستاسو د زده کړې سفر
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    د خپل پرمختګ لیدنه او د راتلونکي موخو ټاکل
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-8 shadow-soft">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- Progress Tree Visualization -->
+                    <div class="text-center">
+                        <h3 class="text-2xl font-poppins font-bold text-text-primary mb-6">د پوهې ونه</h3>
+                        <div class="relative">
+                            <!-- Tree Trunk -->
+                            <div class="w-8 h-32 bg-gradient-to-t from-accent-600 to-accent-400 mx-auto rounded-t-lg progress-tree"></div>
+                            
+                            <!-- Tree Branches -->
+                            <div class="relative -mt-8">
+                                <!-- Science Branch -->
+                                <div class="absolute left-1/2 transform -translate-x-1/2 -translate-y-4">
+                                    <div class="w-16 h-16 bg-primary rounded-full flex items-center justify-center progress-tree" style="animation-delay: 0.5s;">
+                                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M9 2v2H7v2h2v2h2V6h2V4h-2V2H9z"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-sm text-primary font-semibold mt-2">ساینس</p>
+                                </div>
+                                
+                                <!-- Math Branch -->
+                                <div class="absolute left-1/4 transform -translate-x-1/2 translate-y-8">
+                                    <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center progress-tree" style="animation-delay: 1s;">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-sm text-secondary font-semibold mt-2">ریاضي</p>
+                                </div>
+                                
+                                <!-- Computer Branch -->
+                                <div class="absolute right-1/4 transform translate-x-1/2 translate-y-8">
+                                    <div class="w-14 h-14 bg-accent rounded-full flex items-center justify-center progress-tree" style="animation-delay: 1.5s;">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4z"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-sm text-accent font-semibold mt-2">کمپیوټر</p>
+                                </div>
+                                
+                                <!-- Language Branch -->
+                                <div class="absolute right-1/2 transform translate-x-1/2 translate-y-20">
+                                    <div class="w-12 h-12 bg-primary-400 rounded-full flex items-center justify-center progress-tree" style="animation-delay: 2s;">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                                        </svg>
+                                    </div>
+                                    <p class="text-sm text-primary font-semibold mt-2">ژبې</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Achievement Stats -->
+                    <div>
+                        <h3 class="text-2xl font-poppins font-bold text-text-primary mb-6">ستاسو لاسته راوړنې</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Overall Progress -->
+                            <div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold text-text-primary">ټولیز پرمختګ</span>
+                                    <span class="text-primary font-bold">۷۹%</span>
+                                </div>
+                                <div class="w-full bg-border rounded-full h-4">
+                                    <div class="bg-gradient-primary h-4 rounded-full progress-tree" style="width: 79%;"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Completed Lessons -->
+                            <div class="flex items-center justify-between p-4 bg-success-50 rounded-xl">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-success rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-text-primary">بشپړ شوي درسونه</p>
+                                        <p class="text-sm text-text-secondary">دا میاشت</p>
+                                    </div>
+                                </div>
+                                <span class="text-2xl font-bold text-success">۴۲</span>
+                            </div>
+                            
+                            <!-- Active Projects -->
+                            <div class="flex items-center justify-between p-4 bg-accent-50 rounded-xl">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V8l-6-6z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-text-primary">فعالې پروژې</p>
+                                        <p class="text-sm text-text-secondary">د کار په حال کې</p>
+                                    </div>
+                                </div>
+                                <span class="text-2xl font-bold text-accent">۷</span>
+                            </div>
+                            
+                            <!-- Community Contributions -->
+                            <div class="flex items-center justify-between p-4 bg-secondary-50 rounded-xl">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63c-.46-1.39-1.74-2.37-3.21-2.37H16c-.8 0-1.54.37-2.01.99L12 10l-1.99-2.01c-.47-.62-1.21-.99-2.01-.99H6.75c-1.47 0-2.75.98-3.21 2.37L1 16h2.5v6h2v-6h2.5l2-6.5L12 12l1.5-1.5 2 6.5H18v6h2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-text-primary">د ټولنې ونډه</p>
+                                        <p class="text-sm text-text-secondary">د نورو سره مرسته</p>
+                                    </div>
+                                </div>
+                                <span class="text-2xl font-bold text-secondary">۱۵</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Next Goals -->
+                        <div class="mt-8 p-6 bg-primary-50 rounded-xl">
+                            <h4 class="font-poppins font-bold text-text-primary mb-4">راتلونکي موخې</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                    <span class="text-sm text-text-secondary">د کیمیا لابراتوار بشپړول</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                                    <span class="text-sm text-text-secondary">د هندسې پروژه پیل کول</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                    <span class="text-sm text-text-secondary">د پایتون کورس ګډون</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mosa's Subject Tips -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="w-20 h-20 mx-auto mb-6 rounded-full overflow-hidden border-4 border-primary shadow-primary">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2940&auto=format&fit=crop" alt="Mosa - Educational Mentor" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                </div>
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د موسی د مضامینو لارښوونې
+                </h2>
+                <p class="text-xl text-text-secondary">
+                    هرې مضمون لپاره ځانګړي لارښوونې او کلتوري اړیکې
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Science Tip -->
+                <div class="bg-primary-50 rounded-2xl p-6 border-l-4 border-primary">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 2v2H7v2h2v2h2V6h2V4h-2V2H9z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-bold text-text-primary mb-2">د ساینس لپاره</h3>
+                            <p class="text-text-secondary mb-3">
+                                "زموږ پخواني پوهان لکه ابن سینا او الخوارزمي د ساینس په برخه کې ستر کارونه کړي دي. تاسو هم کولی شئ!"
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-primary text-white px-2 py-1 rounded">کلتوري اړیکه</span>
+                                <span class="text-xs bg-primary-200 text-primary px-2 py-1 rounded">هڅونه</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Math Tip -->
+                <div class="bg-secondary-50 rounded-2xl p-6 border-l-4 border-secondary">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-bold text-text-primary mb-2">د ریاضۍ لپاره</h3>
+                            <p class="text-text-secondary mb-3">
+                                "د اسلامي هنر کې موندل شوي هندسي نمونې د ریاضۍ ښکلا ښیي. دا ستاسو د میراث برخه ده."
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-secondary text-white px-2 py-1 rounded">اسلامي هنر</span>
+                                <span class="text-xs bg-secondary-200 text-secondary px-2 py-1 rounded">میراث</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Computer Tip -->
+                <div class="bg-accent-50 rounded-2xl p-6 border-l-4 border-accent">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-accent rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-bold text-text-primary mb-2">د کمپیوټر لپاره</h3>
+                            <p class="text-text-secondary mb-3">
+                                "ټیکنالوژي د افغانستان د راتلونکي جوړولو وسیله ده. تاسو د دې بدلون برخه یاست."
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-accent text-white px-2 py-1 rounded">راتلونکی</span>
+                                <span class="text-xs bg-accent-200 text-accent px-2 py-1 rounded">بدلون</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Language Tip -->
+                <div class="bg-primary-50 rounded-2xl p-6 border-l-4 border-primary">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-poppins font-bold text-text-primary mb-2">د ژبو لپاره</h3>
+                            <p class="text-text-secondary mb-3">
+                                "پښتو زموږ د زړه ژبه ده، انګلیسي د نړۍ دروازه. دواړه ستاسو د بریالیتوب کیلي دي."
+                            </p>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs bg-primary text-white px-2 py-1 rounded">د زړه ژبه</span>
+                                <span class="text-xs bg-primary-200 text-primary px-2 py-1 rounded">نړیوال اړیکه</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- More Tips Button -->
+            <div class="text-center mt-12">
+                <a href="mosa_s_wisdom_corner.html" class="inline-block bg-primary text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-primary-600 transition-all duration-300 hover:scale-105">
+                    د موسی نورې لارښوونې
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-poppins font-bold">Mosa Teach</span>
+                    </div>
+                    <p class="text-white/80 mb-4 max-w-md">
+                        د افغان زده کوونکو لپاره د نړۍ کچې تعلیم - زموږ کلتوري ارزښتونو سره
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">د زده کړې برخې</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="educational_subjects_hub.html" class="hover:text-white transition-colors">مضامین</a></li>
+                        <li><a href="interactive_projects_gallery.html" class="hover:text-white transition-colors">پروژې</a></li>
+                        <li><a href="personal_hobbies_center.html" class="hover:text-white transition-colors">شوقونه</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ټولنه</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="student_community_space.html" class="hover:text-white transition-colors">زده کوونکي</a></li>
+                        <li><a href="mosa_s_wisdom_corner.html" class="hover:text-white transition-colors">د موسی ښه خبرې</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">ملاتړ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>© ۲۰۲۵ Mosa Teach. ټول حقونه خوندي دي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mosa Help Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="mosa_s_wisdom_corner.html" class="bg-accent text-white p-4 rounded-full shadow-primary hover:bg-accent-600 transition-all duration-300 hover:scale-110 block">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.card-3d, .subject-environment').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Interactive 3D hover effects
+        document.querySelectorAll('.geometric-shape').forEach(shape => {
+            shape.addEventListener('mouseenter', function() {
+                this.style.transform = 'rotate(45deg) scale(1.1)';
+            });
+            
+            shape.addEventListener('mouseleave', function() {
+                this.style.transform = 'rotate(0deg) scale(1)';
+            });
+        });
+
+        // Progress animation on scroll
+        const progressBars = document.querySelectorAll('.progress-tree');
+        const progressObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+
+        progressBars.forEach(bar => {
+            progressObserver.observe(bar);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

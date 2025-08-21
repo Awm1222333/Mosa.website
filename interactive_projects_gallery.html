@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>د پروژو ګالري - Mosa Teach</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(180deg); }
+        }
+        
+        @keyframes orbit {
+            0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(74, 144, 226, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(74, 144, 226, 0.6); }
+        }
+        
+        .floating-element {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .orbiting-element {
+            animation: orbit 20s linear infinite;
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateZ(20px);
+        }
+        
+        .project-card {
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            transform: rotateY(8deg) rotateX(4deg) translateZ(30px) scale(1.02);
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1) 0%, rgba(126, 211, 33, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+        
+        .project-card:hover::before {
+            opacity: 1;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #4A90E2 0%, #7ED321 50%, #F5A623 100%);
+            background-size: 400% 400%;
+            animation: gradient-shift 8s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .cultural-border {
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #4A90E2, #7ED321, #F5A623) 1;
+        }
+        
+        .filter-active {
+            background: linear-gradient(135deg, #4A90E2, #7ED321);
+            color: white;
+        }
+        
+        .difficulty-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            transform: translateY(0);
+        }
+    </style>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmosateach3844back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-white font-inter">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-poppins font-bold text-primary">Mosa Teach</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="3d_interactive_homepage.html" class="text-text-secondary hover:text-primary transition-colors">کور</a>
+                    <a href="educational_subjects_hub.html" class="text-text-secondary hover:text-primary transition-colors">مضامین</a>
+                    <a href="interactive_projects_gallery.html" class="text-primary font-semibold border-b-2 border-primary pb-1">پروژې</a>
+                    <a href="personal_hobbies_center.html" class="text-text-secondary hover:text-primary transition-colors">شوقونه</a>
+                    <a href="mosa_s_wisdom_corner.html" class="text-text-secondary hover:text-primary transition-colors">د موسی ښه خبرې</a>
+                    <a href="student_community_space.html" class="text-text-secondary hover:text-primary transition-colors">ټولنه</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-surface" id="mobile-menu-btn">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-border" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="3d_interactive_homepage.html" class="block py-2 text-text-secondary">کور</a>
+                <a href="educational_subjects_hub.html" class="block py-2 text-text-secondary">مضامین</a>
+                <a href="interactive_projects_gallery.html" class="block py-2 text-primary font-semibold">پروژې</a>
+                <a href="personal_hobbies_center.html" class="block py-2 text-text-secondary">شوقونه</a>
+                <a href="mosa_s_wisdom_corner.html" class="block py-2 text-text-secondary">د موسی ښه خبرې</a>
+                <a href="student_community_space.html" class="block py-2 text-text-secondary">ټولنه</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[60vh] flex items-center justify-center overflow-hidden hero-bg pt-16">
+        <!-- Floating Project Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <!-- Floating Architecture Model -->
+            <div class="absolute top-20 left-10 floating-element" style="animation-delay: 0s;">
+                <div class="w-16 h-16 bg-white rounded-lg shadow-primary flex items-center justify-center transform rotate-12">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Orbiting Digital Elements -->
+            <div class="absolute top-32 right-20 orbiting-element">
+                <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-xl">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Floating App Icons -->
+            <div class="absolute bottom-32 left-20 floating-element" style="animation-delay: 2s;">
+                <div class="w-20 h-20 bg-accent rounded-2xl flex items-center justify-center">
+                    <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Geometric Project Shapes -->
+            <div class="absolute top-40 left-1/2 floating-element" style="animation-delay: 1s;">
+                <div class="w-14 h-14 bg-primary transform rotate-45 rounded-lg"></div>
+            </div>
+        </div>
+        
+        <!-- Main Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-poppins font-bold text-white mb-4 text-balance">
+                د پروژو ګالري
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+                د عملي زده کړو له لارې خپل مهارتونه وده ورکړئ او د ټولنې د ستونزو حل ومومئ
+            </p>
+            
+            <!-- Quick Stats -->
+            <div class="flex justify-center space-x-8 mb-8">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">۱۵۰+</div>
+                    <p class="text-white/80 text-sm">فعالې پروژې</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">۸۵۰+</div>
+                    <p class="text-white/80 text-sm">بشپړ شوي</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-white">۹۵%</div>
+                    <p class="text-white/80 text-sm">د بریالیتوب کچه</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Filters -->
+    <section class="py-8 bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <!-- Subject Filters -->
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn filter-active px-4 py-2 rounded-xl font-semibold transition-all duration-300" data-filter="all">
+                        ټولې پروژې
+                    </button>
+                    <button class="filter-btn bg-white text-text-primary px-4 py-2 rounded-xl font-semibold hover:bg-primary hover:text-white transition-all duration-300" data-filter="architecture">
+                        معمارۍ
+                    </button>
+                    <button class="filter-btn bg-white text-text-primary px-4 py-2 rounded-xl font-semibold hover:bg-secondary hover:text-white transition-all duration-300" data-filter="digital">
+                        ډیجیټل کیسې
+                    </button>
+                    <button class="filter-btn bg-white text-text-primary px-4 py-2 rounded-xl font-semibold hover:bg-accent hover:text-white transition-all duration-300" data-filter="apps">
+                        ایپلیکیشنونه
+                    </button>
+                    <button class="filter-btn bg-white text-text-primary px-4 py-2 rounded-xl font-semibold hover:bg-primary hover:text-white transition-all duration-300" data-filter="science">
+                        ساینس
+                    </button>
+                </div>
+                
+                <!-- Difficulty Filter -->
+                <div class="flex items-center space-x-2">
+                    <span class="text-text-secondary font-medium">کچه:</span>
+                    <select class="bg-white border border-border rounded-lg px-3 py-2 text-text-primary focus:ring-2 focus:ring-primary focus:border-primary">
+                        <option value="all">ټولې کچې</option>
+                        <option value="beginner">پیل کوونکي</option>
+                        <option value="intermediate">منځنۍ</option>
+                        <option value="advanced">پرمختللې</option>
+                    </select>
+                </div>
+                
+                <!-- Search -->
+                <div class="flex items-center">
+                    <div class="relative">
+                        <input type="text" placeholder="پروژه پلټئ..." class="bg-white border border-border rounded-lg px-4 py-2 pr-10 text-text-primary focus:ring-2 focus:ring-primary focus:border-primary" />
+                        <svg class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د دغه میاشتې غوره پروژې
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    د موسی لخوا وټاکل شوي پروژې چې ستاسو د مهارتونو وده کوي
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Afghan Architecture Model Project -->
+                <div class="project-card bg-white rounded-3xl shadow-soft hover:shadow-primary transition-all duration-500 cultural-border" data-category="architecture" data-difficulty="intermediate">
+                    <div class="difficulty-badge">
+                        <span class="bg-secondary text-white px-3 py-1 rounded-full text-sm font-semibold">منځنۍ</span>
+                    </div>
+                    
+                    <div class="relative h-48 rounded-t-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2940&auto=format&fit=crop" alt="Afghan Traditional Architecture" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        
+                        <div class="project-overlay">
+                            <h4 class="font-semibold mb-2">د دودیز افغان کورونو ماډل</h4>
+                            <p class="text-sm mb-3">د هندسي اصولو په کارولو سره د افغان دودیز معمارۍ ماډل جوړول</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs bg-white/20 px-2 py-1 rounded">۳ اونۍ</span>
+                                <div class="flex space-x-1">
+                                    <span class="text-accent">★★★★★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">د دودیز افغان کورونو ماډل</h3>
+                        <p class="text-text-secondary mb-4">د هندسي اصولو په کارولو سره د افغان دودیز معمارۍ ماډل جوړول</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <span class="text-sm text-text-secondary">د موسی لارښوونه</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <span class="text-sm font-semibold text-text-primary">۴.۸</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-100 text-primary px-2 py-1 rounded-lg text-xs">هندسه</span>
+                            <span class="bg-secondary-100 text-secondary px-2 py-1 rounded-lg text-xs">کلتور</span>
+                            <span class="bg-accent-100 text-accent px-2 py-1 rounded-lg text-xs">لاسي کار</span>
+                        </div>
+                        
+                        <button class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition-colors">
+                            پروژه پیل کړئ
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Digital Story Project -->
+                <div class="project-card bg-white rounded-3xl shadow-soft hover:shadow-primary transition-all duration-500 cultural-border" data-category="digital" data-difficulty="beginner">
+                    <div class="difficulty-badge">
+                        <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">پیل کوونکي</span>
+                    </div>
+                    
+                    <div class="relative h-48 rounded-t-3xl overflow-hidden">
+                        <img src="https://images.pixabay.com/photo/2016/11/29/06/15/book-1867171_1280.jpg" alt="Digital Storytelling" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        
+                        <div class="project-overlay">
+                            <h4 class="font-semibold mb-2">د ځایي اتلانو ډیجیټل کیسې</h4>
+                            <p class="text-sm mb-3">د افغان اتلانو د ژوند کیسې په ډیجیټل بڼه کې راوړل</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs bg-white/20 px-2 py-1 rounded">۲ اونۍ</span>
+                                <div class="flex space-x-1">
+                                    <span class="text-accent">★★★★☆</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">د ځایي اتلانو ډیجیټل کیسې</h3>
+                        <p class="text-text-secondary mb-4">د افغان اتلانو د ژوند کیسې په ډیجیټل بڼه کې راوړل</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <span class="text-sm text-text-secondary">د موسی لارښوونه</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <span class="text-sm font-semibold text-text-primary">۴.۶</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-100 text-primary px-2 py-1 rounded-lg text-xs">کیسه ویل</span>
+                            <span class="bg-secondary-100 text-secondary px-2 py-1 rounded-lg text-xs">تاریخ</span>
+                            <span class="bg-accent-100 text-accent px-2 py-1 rounded-lg text-xs">ډیجیټل</span>
+                        </div>
+                        
+                        <button class="w-full bg-secondary text-white py-3 rounded-xl font-semibold hover:bg-secondary-600 transition-colors">
+                            پروژه پیل کړئ
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Community App Project -->
+                <div class="project-card bg-white rounded-3xl shadow-soft hover:shadow-primary transition-all duration-500 cultural-border" data-category="apps" data-difficulty="advanced">
+                    <div class="difficulty-badge">
+                        <span class="bg-accent text-white px-3 py-1 rounded-full text-sm font-semibold">پرمختللې</span>
+                    </div>
+                    
+                    <div class="relative h-48 rounded-t-3xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=2940&auto=format&fit=crop" alt="Mobile App Development" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        
+                        <div class="project-overlay">
+                            <h4 class="font-semibold mb-2">د ټولنې د اړتیاو ایپ</h4>
+                            <p class="text-sm mb-3">د ځایي ټولنې د ستونزو د حل لپاره ساده ایپلیکیشن جوړول</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs bg-white/20 px-2 py-1 rounded">۶ اونۍ</span>
+                                <div class="flex space-x-1">
+                                    <span class="text-accent">★★★★★</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">د ټولنې د اړتیاو ایپ</h3>
+                        <p class="text-text-secondary mb-4">د ځایي ټولنې د ستونزو د حل لپاره ساده ایپلیکیشن جوړول</p>
+                        
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <span class="text-sm text-text-secondary">د موسی لارښوونه</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <span class="text-sm font-semibold text-text-primary">۴.۹</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-100 text-primary px-2 py-1 rounded-lg text-xs">پروګرامنګ</span>
+                            <span class="bg-secondary-100 text-secondary px-2 py-1 rounded-lg text-xs">ټولنه</span>
+                            <span class="bg-accent-100 text-accent px-2 py-1 rounded-lg text-xs">نوښت</span>
+                        </div>
+                        
+                        <button class="w-full bg-accent text-white py-3 rounded-xl font-semibold hover:bg-accent-600 transition-colors">
+                            پروژه پیل کړئ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mosa's Video Guides -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د موسی ویډیو لارښوونې
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    د هرې پروژې لپاره د موسی لخوا ګام په ګام لارښوونې
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Video Guide 1 -->
+                <div class="card-3d bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-400">
+                    <div class="relative mb-4">
+                        <div class="w-full h-40 bg-gradient-primary rounded-xl flex items-center justify-center relative overflow-hidden">
+                            <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa Teaching" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <button class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                    <svg class="w-6 h-6 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded text-xs font-semibold">
+                            ۱۵ دقیقې
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-poppins font-bold text-text-primary mb-2">د پروژې پیل</h3>
+                    <p class="text-text-secondary mb-4">د پروژې د پیل کولو بنسټیز ګامونه او د موادو چمتو کول</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-text-secondary">۲۰۲۵/۰۸/۱۵</span>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 6L12 10.5 8.5 8 12 6.5 15.5 8zM12 17.5c-3.04 0-5.5-2.46-5.5-5.5s2.46-5.5 5.5-5.5 5.5 2.46 5.5 5.5-2.46 5.5-5.5 5.5z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-text-primary">۱۲۰۰</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Guide 2 -->
+                <div class="card-3d bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-400">
+                    <div class="relative mb-4">
+                        <div class="w-full h-40 bg-gradient-secondary rounded-xl flex items-center justify-center relative overflow-hidden">
+                            <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa Teaching" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <button class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                    <svg class="w-6 h-6 text-secondary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute top-2 right-2 bg-secondary text-white px-2 py-1 rounded text-xs font-semibold">
+                            ۲۵ دقیقې
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-poppins font-bold text-text-primary mb-2">د ستونزو حل</h3>
+                    <p class="text-text-secondary mb-4">د پروژې په جریان کې د عامو ستونزو حل او لارښوونې</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-text-secondary">۲۰۲۵/۰۸/۱۸</span>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 6L12 10.5 8.5 8 12 6.5 15.5 8zM12 17.5c-3.04 0-5.5-2.46-5.5-5.5s2.46-5.5 5.5-5.5 5.5 2.46 5.5 5.5-2.46 5.5-5.5 5.5z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-text-primary">۹۸۰</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Guide 3 -->
+                <div class="card-3d bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-400">
+                    <div class="relative mb-4">
+                        <div class="w-full h-40 bg-gradient-accent rounded-xl flex items-center justify-center relative overflow-hidden">
+                            <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa Teaching" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <button class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                    <svg class="w-6 h-6 text-accent ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M8 5v14l11-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="absolute top-2 right-2 bg-accent text-white px-2 py-1 rounded text-xs font-semibold">
+                            ۲۰ دقیقې
+                        </div>
+                    </div>
+                    <h3 class="text-lg font-poppins font-bold text-text-primary mb-2">د پروژې بشپړول</h3>
+                    <p class="text-text-secondary mb-4">د پروژې د بشپړولو وروستي ګامونه او د ښه پایلو ترلاسه کول</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-text-secondary">۲۰۲۵/۰۸/۲۰</span>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm3.5 6L12 10.5 8.5 8 12 6.5 15.5 8zM12 17.5c-3.04 0-5.5-2.46-5.5-5.5s2.46-5.5 5.5-5.5 5.5 2.46 5.5 5.5-2.46 5.5-5.5 5.5z"/>
+                            </svg>
+                            <span class="text-sm font-semibold text-text-primary">۱۵۰۰</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Showcase -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د زده کوونکو بریالیتوبونه
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    زموږ د ټولنې د غړو لخوا بشپړ شوي پروژې او د موسی ملاتړ
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Student Project 1 -->
+                <div class="card-3d bg-surface rounded-2xl p-6 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Student Ahmad" class="w-12 h-12 rounded-full object-cover mr-4" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div>
+                            <h4 class="font-semibold text-text-primary">احمد علي</h4>
+                            <p class="text-sm text-text-secondary">د ۱۰ ټولګي زده کوونکی</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2940&auto=format&fit=crop" alt="Student Project" class="w-full h-32 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                    
+                    <h4 class="font-semibold text-text-primary mb-2">زما د کور ماډل</h4>
+                    <p class="text-text-secondary mb-4 text-sm">
+                        "د موسی د لارښوونو سره مې د خپل کور یو ښایسته ماډل جوړ کړ. دا زما لومړنۍ معماري پروژه وه!"
+                    </p>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex space-x-1">
+                            <span class="text-accent">★★★★★</span>
+                        </div>
+                        <span class="text-sm text-primary font-semibold">د موسی ملاتړ</span>
+                    </div>
+                    
+                    <!-- Mosa's Feedback -->
+                    <div class="bg-primary-50 rounded-lg p-3 border-l-4 border-primary">
+                        <p class="text-sm text-primary font-medium">د موسی نظر:</p>
+                        <p class="text-sm text-text-secondary">"احمد! ستاسو کار ډېر ښه دی. د هندسي اصولو ښه کارول یې کړي!"</p>
+                    </div>
+                </div>
+                
+                <!-- Student Project 2 -->
+                <div class="card-3d bg-surface rounded-2xl p-6 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.pixabay.com/photo/2016/11/21/14/53/woman-1845517_1280.jpg" alt="Student Fatima" class="w-12 h-12 rounded-full object-cover mr-4" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div>
+                            <h4 class="font-semibold text-text-primary">فاطمه احمدي</h4>
+                            <p class="text-sm text-text-secondary">د ۹ ټولګي زده کوونکې</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <img src="https://images.pixabay.com/photo/2016/11/29/06/15/book-1867171_1280.jpg" alt="Digital Story" class="w-full h-32 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                    
+                    <h4 class="font-semibold text-text-primary mb-2">د ملالۍ کیسه</h4>
+                    <p class="text-text-secondary mb-4 text-sm">
+                        "د ملالۍ یوسفزۍ د ژوند کیسه مې په ډیجیټل بڼه کې راوړه. دا زما لپاره ډېر هڅونکې وه!"
+                    </p>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex space-x-1">
+                            <span class="text-accent">★★★★★</span>
+                        </div>
+                        <span class="text-sm text-secondary font-semibold">د ټولنې خوښه</span>
+                    </div>
+                    
+                    <!-- Mosa's Feedback -->
+                    <div class="bg-secondary-50 rounded-lg p-3 border-l-4 border-secondary">
+                        <p class="text-sm text-secondary font-medium">د موسی نظر:</p>
+                        <p class="text-sm text-text-secondary">"فاطمه! ستاسو کیسه ډېر ښایسته او هڅونکې ده. ډېر ښه کار!"</p>
+                    </div>
+                </div>
+                
+                <!-- Student Project 3 -->
+                <div class="card-3d bg-surface rounded-2xl p-6 hover:shadow-primary transition-all duration-400">
+                    <div class="flex items-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop" alt="Student Omar" class="w-12 h-12 rounded-full object-cover mr-4" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div>
+                            <h4 class="font-semibold text-text-primary">عمر خان</h4>
+                            <p class="text-sm text-text-secondary">د ۱۱ ټولګي زده کوونکی</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=2940&auto=format&fit=crop" alt="Mobile App" class="w-full h-32 object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                    
+                    <h4 class="font-semibold text-text-primary mb-2">د کلي ایپ</h4>
+                    <p class="text-text-secondary mb-4 text-sm">
+                        "زموږ د کلي د اوبو د ستونزې د حل لپاره یو ساده ایپ مې جوړ کړ. دا ډېر ګټور دی!"
+                    </p>
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex space-x-1">
+                            <span class="text-accent">★★★★★</span>
+                        </div>
+                        <span class="text-sm text-accent font-semibold">نوښتګر</span>
+                    </div>
+                    
+                    <!-- Mosa's Feedback -->
+                    <div class="bg-accent-50 rounded-lg p-3 border-l-4 border-accent">
+                        <p class="text-sm text-accent font-medium">د موسی نظر:</p>
+                        <p class="text-sm text-text-secondary">"عمر! ستاسو نوښت د ټولنې لپاره ډېر ګټور دی. زه ډېر ویاړم!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Resources -->
+    <section class="py-16 bg-gradient-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-white mb-4">
+                    د آفلاین زده کړو سرچینې
+                </h2>
+                <p class="text-xl text-white/90 max-w-2xl mx-auto">
+                    د پروژو د موادو لیست او لارښوونې د ډاونلوډ لپاره چمتو دي
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-white mb-2">د موادو لیست</h3>
+                    <p class="text-white/80 mb-4">د هرې پروژې لپاره د اړینو موادو بشپړ لیست</p>
+                    <button class="bg-white text-primary px-6 py-2 rounded-xl font-semibold hover:bg-surface transition-colors">
+                        ډاونلوډ کړئ
+                    </button>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-white mb-2">د ګام په ګام لارښوونې</h3>
+                    <p class="text-white/80 mb-4">د آفلاین کارولو لپاره د پروژو بشپړ لارښوونې</p>
+                    <button class="bg-white text-secondary px-6 py-2 rounded-xl font-semibold hover:bg-surface transition-colors">
+                        ډاونلوډ کړئ
+                    </button>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-center">
+                    <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-poppins font-bold text-white mb-2">د ارزونې فورمونه</h3>
+                    <p class="text-white/80 mb-4">د پروژو د ارزونې او د پرمختګ د څارنې فورمونه</p>
+                    <button class="bg-white text-accent px-6 py-2 rounded-xl font-semibold hover:bg-surface transition-colors">
+                        ډاونلوډ کړئ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Voting -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د ټولنې رایه ورکول
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    د خپلو ملګرو پروژو ته رایه ورکړئ او د دوی د هڅو ملاتړ وکړئ
+                </p>
+            </div>
+            
+            <div class="bg-surface rounded-3xl p-8 cultural-border">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-poppins font-bold text-text-primary mb-4">
+                            د دغه میاشتې غوره پروژه
+                        </h3>
+                        <p class="text-text-secondary mb-6">
+                            د ټولنې د غړو لخوا د دغه میاشتې غوره پروژه وټاکئ. ستاسو رایه مهمه ده!
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-white rounded-xl border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary">د افغان کورونو ماډل</h4>
+                                        <p class="text-sm text-text-secondary">د احمد علي لخوا</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-lg font-bold text-primary">۸۵</span>
+                                    <button class="bg-primary text-white px-3 py-1 rounded-lg text-sm hover:bg-primary-600 transition-colors">
+                                        رایه
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-white rounded-xl border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary">د ملالۍ کیسه</h4>
+                                        <p class="text-sm text-text-secondary">د فاطمه احمدي لخوا</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-lg font-bold text-secondary">۷۲</span>
+                                    <button class="bg-secondary text-white px-3 py-1 rounded-lg text-sm hover:bg-secondary-600 transition-colors">
+                                        رایه
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-4 bg-white rounded-xl border border-border">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-text-primary">د کلي ایپ</h4>
+                                        <p class="text-sm text-text-secondary">د عمر خان لخوا</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-lg font-bold text-accent">۹۳</span>
+                                    <button class="bg-accent text-white px-3 py-1 rounded-lg text-sm hover:bg-accent-600 transition-colors">
+                                        رایه
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-64 h-64 mx-auto mb-6 relative">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E1E8ED" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#4A90E2" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="85" stroke-linecap="round"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="text-center">
+                                    <div class="text-4xl font-bold text-primary">۷۰%</div>
+                                    <p class="text-text-secondary">د رایو ورکول</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-text-secondary">
+                            د دغه میاشتې د رایو ورکولو پروسه د اګست ۲۵ پورې دوام لري
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-poppins font-bold">Mosa Teach</span>
+                    </div>
+                    <p class="text-white/80 mb-4 max-w-md">
+                        د افغان زده کوونکو لپاره د نړۍ کچې تعلیم - زموږ کلتوري ارزښتونو سره
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">د زده کړې برخې</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="educational_subjects_hub.html" class="hover:text-white transition-colors">مضامین</a></li>
+                        <li><a href="interactive_projects_gallery.html" class="hover:text-white transition-colors">پروژې</a></li>
+                        <li><a href="personal_hobbies_center.html" class="hover:text-white transition-colors">شوقونه</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ټولنه</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="student_community_space.html" class="hover:text-white transition-colors">زده کوونکي</a></li>
+                        <li><a href="mosa_s_wisdom_corner.html" class="hover:text-white transition-colors">د موسی ښه خبرې</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">ملاتړ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>© ۲۰۲۵ Mosa Teach. ټول حقونه خوندي دي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Mosa Help Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="mosa_s_wisdom_corner.html" class="bg-accent text-white p-4 rounded-full shadow-primary hover:bg-accent-600 transition-all duration-300 hover:scale-110 block" style="animation: pulse-glow 3s ease-in-out infinite;">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('filter-active');
+                    btn.classList.add('bg-white', 'text-text-primary');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('filter-active');
+                this.classList.remove('bg-white', 'text-text-primary');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                // Show/hide project cards based on filter
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.card-3d, .project-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            projectCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Voting functionality
+        const voteButtons = document.querySelectorAll('button:contains("رایه")');
+        voteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const voteCount = this.previousElementSibling;
+                const currentVotes = parseInt(voteCount.textContent);
+                voteCount.textContent = currentVotes + 1;
+                
+                this.textContent = 'رایه ورکړل شوه';
+                this.disabled = true;
+                this.classList.add('opacity-50');
+                
+                // Show success message
+                const successMsg = document.createElement('div');
+                successMsg.textContent = 'ستاسو رایه ثبت شوه!';
+                successMsg.className = 'fixed top-4 right-4 bg-success text-white px-4 py-2 rounded-lg z-50';
+                document.body.appendChild(successMsg);
+                
+                setTimeout(() => {
+                    successMsg.remove();
+                }, 3000);
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

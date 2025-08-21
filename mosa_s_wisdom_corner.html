@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>د موسی ښه خبرې - Mosa's Wisdom Corner</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <style>
+        @keyframes gentle-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes wisdom-glow {
+            0%, 100% { box-shadow: 0 4px 20px rgba(74, 144, 226, 0.15); }
+            50% { box-shadow: 0 8px 30px rgba(74, 144, 226, 0.25); }
+        }
+        
+        @keyframes card-reveal {
+            0% { opacity: 0; transform: translateY(30px) rotateX(10deg); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0deg); }
+        }
+        
+        .floating-wisdom {
+            animation: gentle-float 4s ease-in-out infinite;
+        }
+        
+        .wisdom-card {
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: card-reveal 0.6s ease-out forwards;
+        }
+        
+        .wisdom-card:hover {
+            transform: translateY(-5px) rotateX(2deg);
+            box-shadow: 0 12px 40px rgba(74, 144, 226, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #4A90E2, #7ED321);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .cultural-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(74, 144, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(126, 211, 33, 0.1) 0%, transparent 50%);
+        }
+        
+        .reflection-input {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafb 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+        }
+        
+        .reflection-input:focus {
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+    </style>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmosateach3844back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-surface font-inter">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-poppins font-bold text-primary">Mosa Teach</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="3d_interactive_homepage.html" class="text-text-secondary hover:text-primary transition-colors">کور</a>
+                    <a href="educational_subjects_hub.html" class="text-text-secondary hover:text-primary transition-colors">مضامین</a>
+                    <a href="interactive_projects_gallery.html" class="text-text-secondary hover:text-primary transition-colors">پروژې</a>
+                    <a href="personal_hobbies_center.html" class="text-text-secondary hover:text-primary transition-colors">شوقونه</a>
+                    <a href="mosa_s_wisdom_corner.html" class="text-primary font-semibold border-b-2 border-primary pb-1">د موسی ښه خبرې</a>
+                    <a href="student_community_space.html" class="text-text-secondary hover:text-primary transition-colors">ټولنه</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-surface" id="mobile-menu-btn">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-border" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="3d_interactive_homepage.html" class="block py-2 text-text-secondary">کور</a>
+                <a href="educational_subjects_hub.html" class="block py-2 text-text-secondary">مضامین</a>
+                <a href="interactive_projects_gallery.html" class="block py-2 text-text-secondary">پروژې</a>
+                <a href="personal_hobbies_center.html" class="block py-2 text-text-secondary">شوقونه</a>
+                <a href="mosa_s_wisdom_corner.html" class="block py-2 text-primary font-semibold">د موسی ښه خبرې</a>
+                <a href="student_community_space.html" class="block py-2 text-text-secondary">ټولنه</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Mosa's Welcome -->
+    <section class="relative pt-24 pb-16 bg-gradient-to-br from-primary-50 via-white to-secondary-50 cultural-pattern overflow-hidden">
+        <!-- Floating Wisdom Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 floating-wisdom" style="animation-delay: 0s;">
+                <div class="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-2V2h-2v2H9V2H7v2H5c-1.1 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="absolute top-32 right-20 floating-wisdom" style="animation-delay: 1s;">
+                <div class="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center">
+                    <span class="text-secondary font-bold text-lg">💡</span>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-20 left-1/4 floating-wisdom" style="animation-delay: 2s;">
+                <div class="w-14 h-14 bg-primary/20 rounded-2xl flex items-center justify-center transform rotate-12">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <!-- Mosa's Portrait -->
+                <div class="mb-8">
+                    <div class="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-primary" style="animation: wisdom-glow 4s ease-in-out infinite;">
+                        <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa - Your Educational Mentor" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                </div>
+                
+                <h1 class="text-4xl md:text-5xl font-poppins font-bold mb-6">
+                    <span class="gradient-text">د موسی ښه خبرې</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-text-secondary mb-8 max-w-3xl mx-auto leading-relaxed">
+                    دلته زه ستاسو سره د زده کړې، ژوند او راتلونکي په اړه خپلې تجربې او مشورې شریکوم
+                </p>
+                
+                <!-- Quick Navigation -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="scrollToSection('weekly-wisdom')" class="bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-600 transition-all duration-300 hover:scale-105">
+                        د اونۍ ښه خبرې
+                    </button>
+                    <button onclick="scrollToSection('video-messages')" class="bg-secondary text-white px-6 py-3 rounded-xl font-semibold hover:bg-secondary-600 transition-all duration-300 hover:scale-105">
+                        ویډیو پیغامونه
+                    </button>
+                    <button onclick="scrollToSection('reflection-space')" class="bg-accent text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent-600 transition-all duration-300 hover:scale-105">
+                        د فکر ځای
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weekly Wisdom Posts -->
+    <section id="weekly-wisdom" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د اونۍ ښه خبرې
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    هره اونۍ نوي لارښوونې، د زده کړې لارې چارې، او د ژوند ښه خبرې
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Wisdom Card 1 - Study Motivation -->
+                <div class="wisdom-card bg-white rounded-3xl p-8 shadow-soft border border-border-light" style="animation-delay: 0.1s;">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 mx-auto bg-gradient-primary rounded-2xl flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-primary font-semibold bg-primary-50 px-3 py-1 rounded-full">د زده کړې هڅونه</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-poppins font-bold text-text-primary mb-4 text-center">
+                        "هره کشمکشه یو ښه پای لري"
+                    </h3>
+                    
+                    <div class="bg-surface rounded-2xl p-6 mb-6">
+                        <p class="text-text-secondary leading-relaxed mb-4">
+                            زموږ د پلرونو وینا: "د علم لټون د ماشومتوب څخه د قبر پورې"
+                        </p>
+                        <p class="text-text-primary leading-relaxed">
+                            کله چې زده کړې ستونزمنې وي، یاد وساتئ چې هر ستونزه یو فرصت دی. زموږ د افغان ټولنې ډیر لوی علماء او پوهان هم ورته ستونزو سره مخ وو، مګر دوی یې د خپل هدف لپاره زغملې.
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm text-text-secondary">
+                        <span>د اګست ۲۱، ۲۰۲۵</span>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <span>۱۲۴</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wisdom Card 2 - Family Balance -->
+                <div class="wisdom-card bg-white rounded-3xl p-8 shadow-soft border border-border-light" style="animation-delay: 0.2s;">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 mx-auto bg-gradient-secondary rounded-2xl flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-6h2.5l6 8h3l-6.5-8.5c.76-.27 1.37-.65 1.87-1.12L13.5 13H16v-2.5h-2.05L12.5 8H10V6H8.5V4H7v2H5.5v2H4v2h2.5L8 12H6v6H4z"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-secondary font-semibold bg-secondary-50 px-3 py-1 rounded-full">د کورنۍ توازن</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-poppins font-bold text-text-primary mb-4 text-center">
+                        "د کورنۍ او زده کړو ترمنځ توازن"
+                    </h3>
+                    
+                    <div class="bg-surface rounded-2xl p-6 mb-6">
+                        <p class="text-text-secondary leading-relaxed mb-4">
+                            "د کور د کارونو سره د زده کړو ملاتړ کول ممکن دی"
+                        </p>
+                        <p class="text-text-primary leading-relaxed">
+                            ستاسو د کورنۍ مسؤلیتونه ستاسو د زده کړو دښمن نه دي. دا دواړه یو بل ته ملاتړ کولی شي. د وخت مدیریت او د کورنۍ سره د خپلو هدفونو د شریکولو له لارې تاسو کولی شئ دواړه ساحې کې بریالي اوسئ.
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm text-text-secondary">
+                        <span>د اګست ۱۸، ۲۰۲۵</span>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <span>۹۸</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Wisdom Card 3 - Future Dreams -->
+                <div class="wisdom-card bg-white rounded-3xl p-8 shadow-soft border border-border-light" style="animation-delay: 0.3s;">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 mx-auto bg-gradient-accent rounded-2xl flex items-center justify-center mb-4">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <span class="text-sm text-accent font-semibold bg-accent-50 px-3 py-1 rounded-full">د راتلونکي خوبونه</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-poppins font-bold text-text-primary mb-4 text-center">
+                        "ستاسو خوبونه د نړۍ څخه لوی دي"
+                    </h3>
+                    
+                    <div class="bg-surface rounded-2xl p-6 mb-6">
+                        <p class="text-text-secondary leading-relaxed mb-4">
+                            "لوی خوبونه لرل د ماشومانو کار نه دی، دا د هغو کسانو کار دی چې پوهیږي"
+                        </p>
+                        <p class="text-text-primary leading-relaxed">
+                            ستاسو د افغان ځوان په توګه لوی مسؤلیت لرئ - نه یوازې د خپل ځان لپاره، بلکې د خپلې ټولنې او هیواد لپاره. ستاسو زده کړې د راتلونکي د جوړولو وسیله دي.
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm text-text-secondary">
+                        <span>د اګست ۱۵، ۲۰۲۵</span>
+                        <div class="flex items-center space-x-2">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                            <span>۱۵۶</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="bg-primary text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-primary-600 transition-all duration-300 hover:scale-105">
+                    نور ښه خبرې وګورئ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Messages Section -->
+    <section id="video-messages" class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د موسی ویډیو پیغامونه
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    ځانګړي وختونو او اړتیاو لپاره د موسی شخصي پیغامونه
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Video Message 1 - Exam Motivation -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-primary transition-all duration-300">
+                    <div class="relative">
+                        <img src="https://images.pixabay.com/photo/2016/11/29/06/15/student-1867750_1280.jpg" alt="Exam Motivation Video" class="w-full h-48 object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                            <button class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            ۵:۳۲
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">
+                            د امتحان د وخت هڅونه
+                        </h3>
+                        <p class="text-text-secondary mb-4">
+                            د امتحان د وخت د فشار او اضطراب سره د مقابلې لپاره ځانګړي لارښوونې
+                        </p>
+                        <div class="flex items-center justify-between text-sm text-text-secondary">
+                            <span>د اګست ۲۰، ۲۰۲۵</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-1">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+                                    </svg>
+                                    <span>۲۳۴</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/>
+                                    </svg>
+                                    <span>۸۹</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Message 2 - Cultural Celebration -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-primary transition-all duration-300">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2940&auto=format&fit=crop" alt="Cultural Celebration Video" class="w-full h-48 object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                            <button class="w-16 h-16 bg-white rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+                                <svg class="w-8 h-8 text-secondary ml-1" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M8 5v14l11-7z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            ۷:۱۵
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-poppins font-bold text-text-primary mb-3">
+                            د کلتوري جشنونو ارزښت
+                        </h3>
+                        <p class="text-text-secondary mb-4">
+                            زموږ د کلتوري جشنونو د ساتلو او د نوي نسل ته د انتقال اهمیت
+                        </p>
+                        <div class="flex items-center justify-between text-sm text-text-secondary">
+                            <span>د اګست ۱۷، ۲۰۲۵</span>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-1">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+                                    </svg>
+                                    <span>۱۸۹</span>
+                                </div>
+                                <div class="flex items-center space-x-1">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/>
+                                    </svg>
+                                    <span>۶۷</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reflection Space -->
+    <section id="reflection-space" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د فکر او تأمل ځای
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    دلته تاسو کولی شئ د موسی د ښو خبرو په اړه خپل فکرونه وشریکئ
+                </p>
+            </div>
+            
+            <div class="bg-surface rounded-3xl p-8 md:p-12">
+                <div class="mb-8">
+                    <h3 class="text-2xl font-poppins font-bold text-text-primary mb-4">
+                        د نن د ښو خبرو په اړه ستاسو فکر څه دی؟
+                    </h3>
+                    <p class="text-text-secondary">
+                        دا ستاسو شخصي ځای دی. هیڅوک نشي کولی ستاسو لیکنې وګوري.
+                    </p>
+                </div>
+                
+                <div class="space-y-6">
+                    <!-- Reflection Prompts -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <button class="reflection-prompt bg-primary-50 border-2 border-primary-100 rounded-2xl p-4 text-right hover:bg-primary-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-2V2h-2v2H9V2H7v2H5c-1.1 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                                </svg>
+                                <span class="text-primary font-semibold">زه دا څنګه پلي کولی شم؟</span>
+                            </div>
+                        </button>
+                        
+                        <button class="reflection-prompt bg-secondary-50 border-2 border-secondary-100 rounded-2xl p-4 text-right hover:bg-secondary-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <svg class="w-5 h-5 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                <span class="text-secondary font-semibold">زما د ژوند سره اړیکه</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Reflection Text Area -->
+                    <div class="relative">
+                        <textarea class="reflection-input w-full h-40 p-6 rounded-2xl resize-none focus:outline-none text-right" placeholder="دلته خپل فکرونه ولیکئ..." dir="rtl"></textarea>
+                        <div class="absolute bottom-4 left-4 text-sm text-text-secondary">
+                            <span>شخصي - یوازې تاسو یې لیدلی شئ</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="bg-primary text-white px-8 py-4 rounded-2xl font-semibold hover:bg-primary-600 transition-all duration-300 hover:scale-105">
+                            زما فکرونه وساتئ
+                        </button>
+                        <button class="bg-surface text-text-primary px-8 py-4 rounded-2xl font-semibold border-2 border-border hover:bg-white transition-all duration-300">
+                            پاک کړئ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Discussion Threads -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د ټولنې بحثونه
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    د نورو زده کوونکو سره د ښو خبرو په اړه خپل فکرونه شریک کړئ
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Discussion Thread 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-soft">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Student Discussion" class="w-12 h-12 rounded-full object-cover mr-4" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div>
+                            <h4 class="font-semibold text-text-primary">احمد علي</h4>
+                            <p class="text-sm text-text-secondary">د ۱۱ ټولګي زده کوونکی</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-lg font-poppins font-bold text-text-primary mb-4">
+                        د کورنۍ او زده کړو ترمنځ د توازن ساتل
+                    </h3>
+                    
+                    <p class="text-text-secondary mb-6 leading-relaxed">
+                        د موسی دا ښه خبرې ما ته ډیر ګټورې وې. زه هم ورته ستونزې لرم او غواړم پوښتنه وکړم چې نور ملګري دا څنګه حل کوي؟
+                    </p>
+                    
+                    <div class="flex items-center justify-between text-sm text-text-secondary mb-4">
+                        <span>د اګست ۲۱، ۲۰۲۵</span>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/>
+                                </svg>
+                                <span>۱۲ ځوابونه</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                                <span>۲۸</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="student_community_space.html" class="inline-block bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-600 transition-colors">
+                        بحث کې ګډون وکړئ
+                    </a>
+                </div>
+                
+                <!-- Discussion Thread 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-soft">
+                    <div class="flex items-center mb-6">
+                        <img src="https://images.pixabay.com/photo/2016/11/21/14/53/woman-1845517_1280.jpg" alt="Student Discussion" class="w-12 h-12 rounded-full object-cover mr-4" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        <div>
+                            <h4 class="font-semibold text-text-primary">فاطمه احمدي</h4>
+                            <p class="text-sm text-text-secondary">د ۱۰ ټولګي زده کوونکې</p>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-lg font-poppins font-bold text-text-primary mb-4">
+                        د لویو خوبونو د تعقیب لپاره هڅونه
+                    </h3>
+                    
+                    <p class="text-text-secondary mb-6 leading-relaxed">
+                        د موسی دا خبرې چې "ستاسو خوبونه د نړۍ څخه لوی دي" ما ته ډیر زړه ور کړل. زه غواړم د انجینرۍ زده کړه وکړم، مګر ځینې وختونه فکر کوم چې دا ډیر ستونزمن دی.
+                    </p>
+                    
+                    <div class="flex items-center justify-between text-sm text-text-secondary mb-4">
+                        <span>د اګست ۲۰، ۲۰۲۵</span>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/>
+                                </svg>
+                                <span>۸ ځوابونه</span>
+                            </div>
+                            <div class="flex items-center space-x-1">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                                <span>۴۵</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="student_community_space.html" class="inline-block bg-secondary text-white px-6 py-3 rounded-xl font-semibold hover:bg-secondary-600 transition-colors">
+                        بحث کې ګډون وکړئ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Downloadable Motivational Posters -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-4">
+                    د هڅونې پوسټرونه
+                </h2>
+                <p class="text-xl text-text-secondary max-w-2xl mx-auto">
+                    د خپل د زده کړو ځای د ښکلا لپاره دا پوسټرونه ډاونلوډ کړئ
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Poster 1 -->
+                <div class="bg-gradient-primary rounded-3xl p-8 text-white text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="currentColor">
+                            <circle cx="20" cy="20" r="2"/>
+                            <circle cx="80" cy="20" r="2"/>
+                            <circle cx="20" cy="80" r="2"/>
+                            <circle cx="80" cy="80" r="2"/>
+                            <circle cx="50" cy="50" r="3"/>
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-poppins font-bold mb-4">
+                            "علم د ټولو څخه لوی خزانه دی"
+                        </h3>
+                        <p class="text-white/90 mb-6">
+                            د موسی ښوونځي - ۲۰۲۵
+                        </p>
+                        <button class="bg-white text-primary px-6 py-3 rounded-xl font-semibold hover:bg-surface transition-colors">
+                            ډاونلوډ کړئ
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Poster 2 -->
+                <div class="bg-gradient-secondary rounded-3xl p-8 text-white text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="currentColor">
+                            <path d="M50 10 L60 40 L90 40 L70 60 L80 90 L50 70 L20 90 L30 60 L10 40 L40 40 Z"/>
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-poppins font-bold mb-4">
+                            "ستاسو خوبونه د نړۍ څخه لوی دي"
+                        </h3>
+                        <p class="text-white/90 mb-6">
+                            د موسی ښوونځي - ۲۰۲۵
+                        </p>
+                        <button class="bg-white text-secondary px-6 py-3 rounded-xl font-semibold hover:bg-surface transition-colors">
+                            ډاونلوډ کړئ
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Poster 3 -->
+                <div class="bg-gradient-accent rounded-3xl p-8 text-white text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="currentColor">
+                            <rect x="10" y="10" width="80" height="80" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="relative z-10">
+                        <h3 class="text-2xl font-poppins font-bold mb-4">
+                            "هره کشمکشه یو ښه پای لري"
+                        </h3>
+                        <p class="text-white/90 mb-6">
+                            د موسی ښوونځي - ۲۰۲۵
+                        </p>
+                        <button class="bg-white text-accent px-6 py-3 rounded-xl font-semibold hover:bg-surface transition-colors">
+                            ډاونلوډ کړئ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect with Mosa CTA -->
+    <section class="py-20 bg-surface">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-12 shadow-soft">
+                <div class="mb-8">
+                    <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-4 border-primary mb-6">
+                        <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Mosa - Your Mentor" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                    </div>
+                </div>
+                
+                <h2 class="text-3xl md:text-4xl font-poppins font-bold text-text-primary mb-6">
+                    د موسی سره مستقیم اړیکه
+                </h2>
+                <p class="text-xl text-text-secondary mb-8 max-w-2xl mx-auto">
+                    که تاسو ځانګړي پوښتنې لرئ یا د شخصي لارښوونې اړتیا لرئ، زه دلته یم
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="javascript:void(0)" class="bg-primary text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-primary-600 transition-all duration-300 hover:scale-105">
+                        پیغام ولیږئ
+                    </a>
+                    <a href="student_community_space.html" class="bg-secondary text-white px-8 py-4 rounded-2xl font-semibold text-lg hover:bg-secondary-600 transition-all duration-300 hover:scale-105">
+                        ټولنې ته ورشئ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-poppins font-bold">Mosa Teach</span>
+                    </div>
+                    <p class="text-white/80 mb-4 max-w-md">
+                        د افغان زده کوونکو لپاره د نړۍ کچې تعلیم - زموږ کلتوري ارزښتونو سره
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">د زده کړې برخې</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="educational_subjects_hub.html" class="hover:text-white transition-colors">مضامین</a></li>
+                        <li><a href="interactive_projects_gallery.html" class="hover:text-white transition-colors">پروژې</a></li>
+                        <li><a href="personal_hobbies_center.html" class="hover:text-white transition-colors">شوقونه</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ټولنه</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="student_community_space.html" class="hover:text-white transition-colors">زده کوونکي</a></li>
+                        <li><a href="mosa_s_wisdom_corner.html" class="hover:text-white transition-colors">د موسی ښه خبرې</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">ملاتړ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>© ۲۰۲۵ Mosa Teach. ټول حقونه خوندي دي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Wisdom Notification -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <div class="bg-primary text-white p-4 rounded-2xl shadow-primary max-w-sm hidden" id="wisdom-notification">
+            <div class="flex items-start space-x-3">
+                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-semibold mb-1">نوي ښه خبرې!</p>
+                    <p class="text-xs text-white/90">د موسی نوي پیغام چمتو دی</p>
+                </div>
+                <button onclick="hideNotification()" class="text-white/60 hover:text-white">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Reflection prompt functionality
+        document.querySelectorAll('.reflection-prompt').forEach(button => {
+            button.addEventListener('click', function() {
+                const textarea = document.querySelector('.reflection-input');
+                const promptText = this.querySelector('span').textContent;
+                textarea.focus();
+                textarea.placeholder = `${promptText} - دلته خپل فکرونه ولیکئ...`;
+            });
+        });
+
+        // Hide notification function
+        function hideNotification() {
+            document.getElementById('wisdom-notification').classList.add('hidden');
+        }
+
+        // Show wisdom notification after page load
+        setTimeout(() => {
+            document.getElementById('wisdom-notification').classList.remove('hidden');
+        }, 3000);
+
+        // Auto-hide notification after 10 seconds
+        setTimeout(() => {
+            hideNotification();
+        }, 13000);
+
+        // Intersection Observer for card animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) rotateX(0deg)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe wisdom cards for animation
+        document.querySelectorAll('.wisdom-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px) rotateX(10deg)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            card.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Save reflection functionality
+        document.querySelector('button:contains("زما فکرونه وساتئ")') && 
+        document.querySelector('button').addEventListener('click', function() {
+            const textarea = document.querySelector('.reflection-input');
+            if (textarea.value.trim()) {
+                // Save to localStorage for demo purposes
+                localStorage.setItem('reflection_' + Date.now(), textarea.value);
+                
+                // Show success message
+                const button = this;
+                const originalText = button.textContent;
+                button.textContent = 'وساتل شول! ✓';
+                button.classList.add('bg-success');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-success');
+                }, 2000);
+            }
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

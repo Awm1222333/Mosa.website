@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>د زده کوونکو ټولنه - Mosa Teach</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotateY(0deg); }
+            50% { transform: translateY(-15px) rotateY(180deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(74, 144, 226, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(74, 144, 226, 0.6); }
+        }
+        
+        @keyframes notification-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .floating-element {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-3d:hover {
+            transform: rotateY(5deg) rotateX(3deg) translateZ(15px);
+        }
+        
+        .discussion-thread {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafb 100%);
+            border-left: 4px solid var(--color-primary);
+        }
+        
+        .study-room-card {
+            background: linear-gradient(135deg, #4A90E2 0%, #7ED321 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 6s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .cultural-border {
+            border: 3px solid;
+            border-image: linear-gradient(45deg, #4A90E2, #7ED321, #F5A623) 1;
+        }
+        
+        .notification-badge {
+            animation: notification-bounce 2s infinite;
+        }
+    </style>
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmosateach3844back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.6"></script>
+</head>
+<body class="bg-surface font-inter">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-poppins font-bold text-primary">Mosa Teach</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="3d_interactive_homepage.html" class="text-text-secondary hover:text-primary transition-colors">کور</a>
+                    <a href="educational_subjects_hub.html" class="text-text-secondary hover:text-primary transition-colors">مضامین</a>
+                    <a href="interactive_projects_gallery.html" class="text-text-secondary hover:text-primary transition-colors">پروژې</a>
+                    <a href="personal_hobbies_center.html" class="text-text-secondary hover:text-primary transition-colors">شوقونه</a>
+                    <a href="mosa_s_wisdom_corner.html" class="text-text-secondary hover:text-primary transition-colors">د موسی ښه خبرې</a>
+                    <a href="student_community_space.html" class="text-primary font-semibold border-b-2 border-primary pb-1">ټولنه</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden p-2 rounded-lg hover:bg-surface" id="mobile-menu-btn">
+                    <svg class="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-border" id="mobile-menu">
+            <div class="px-4 py-2 space-y-2">
+                <a href="3d_interactive_homepage.html" class="block py-2 text-text-secondary">کور</a>
+                <a href="educational_subjects_hub.html" class="block py-2 text-text-secondary">مضامین</a>
+                <a href="interactive_projects_gallery.html" class="block py-2 text-text-secondary">پروژې</a>
+                <a href="personal_hobbies_center.html" class="block py-2 text-text-secondary">شوقونه</a>
+                <a href="mosa_s_wisdom_corner.html" class="block py-2 text-text-secondary">د موسی ښه خبرې</a>
+                <a href="student_community_space.html" class="block py-2 text-primary font-semibold">ټولنه</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-16 bg-gradient-primary overflow-hidden">
+        <!-- Floating Community Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 floating-element" style="animation-delay: 0s;">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-4h3v4h2v-7.5c0-.83.67-1.5 1.5-1.5S12 9.67 12 10.5V18h2v-4h3v4h2V10.5c0-2.21-1.79-4-4-4h-3c-2.21 0-4 1.79-4 4V18H4z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="absolute top-32 right-20 floating-element" style="animation-delay: 1s;">
+                <div class="w-12 h-12 bg-secondary/30 rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-20 left-1/4 floating-element" style="animation-delay: 2s;">
+                <div class="w-14 h-14 bg-accent/30 rounded-2xl flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">★</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-poppins font-bold text-white mb-6">
+                د زده کوونکو ټولنه
+            </h1>
+            <p class="text-xl text-white/90 mb-8 max-w-3xl mx-auto">
+                د افغان زده کوونکو لپاره یو خوندي او درناوي ډک ځای چې دلته تاسو کولی شئ د نورو سره اړیکه ونیسئ، همکاري وکړئ او د زده کړې لاسته راوړنې ولمانځئ
+            </p>
+            
+            <!-- Community Stats -->
+            <div class="flex justify-center space-x-8 mb-8">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">۱۲۰۰+</div>
+                    <p class="text-white/80">فعال غړي</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">۳۵۰+</div>
+                    <p class="text-white/80">ورځني بحثونه</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-white">۸۵+</div>
+                    <p class="text-white/80">د زده کړې ګروپونه</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Navigation Tabs -->
+    <section class="bg-white border-b border-border sticky top-16 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8 overflow-x-auto py-4">
+                <button class="community-tab active flex items-center space-x-2 px-4 py-2 rounded-lg bg-primary text-white font-semibold whitespace-nowrap" data-tab="discussions">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h11c.55 0 1-.45 1-1z"/>
+                    </svg>
+                    <span>بحثونه</span>
+                </button>
+                <button class="community-tab flex items-center space-x-2 px-4 py-2 rounded-lg text-text-secondary hover:bg-surface font-semibold whitespace-nowrap" data-tab="projects">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                    </svg>
+                    <span>د پروژو همکاري</span>
+                </button>
+                <button class="community-tab flex items-center space-x-2 px-4 py-2 rounded-lg text-text-secondary hover:bg-surface font-semibold whitespace-nowrap" data-tab="tutoring">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span>د ملګرو مرسته</span>
+                </button>
+                <button class="community-tab flex items-center space-x-2 px-4 py-2 rounded-lg text-text-secondary hover:bg-surface font-semibold whitespace-nowrap" data-tab="study-rooms">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8h16v10z"/>
+                    </svg>
+                    <span>مجازي د زده کړې خونې</span>
+                </button>
+                <button class="community-tab flex items-center space-x-2 px-4 py-2 rounded-lg text-text-secondary hover:bg-surface font-semibold whitespace-nowrap" data-tab="achievements">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <span>لاسته راوړنې</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Community Content -->
+    <section class="py-12 bg-surface min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Discussions Tab Content -->
+            <div id="discussions-content" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Main Discussions -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- New Discussion Button -->
+                        <div class="bg-white rounded-2xl p-6 shadow-soft">
+                            <button class="w-full bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-600 transition-colors flex items-center justify-center space-x-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                                </svg>
+                                <span>نوی بحث پیل کړئ</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Discussion Threads -->
+                        <div class="space-y-4">
+                            <!-- Thread 1 -->
+                            <div class="discussion-thread bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-300">
+                                <div class="flex items-start space-x-4">
+                                    <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Student Ahmad" class="w-12 h-12 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center space-x-2">
+                                                <h4 class="font-semibold text-text-primary">احمد علي</h4>
+                                                <span class="text-sm text-text-secondary">د ۱۰ ټولګي زده کوونکی</span>
+                                                <span class="bg-primary/10 text-primary px-2 py-1 rounded-full text-xs">ریاضي</span>
+                                            </div>
+                                            <span class="text-sm text-text-secondary">۲ ساعته دمخه</span>
+                                        </div>
+                                        <h3 class="text-lg font-semibold text-text-primary mb-2">د الجبرا په اړه پوښتنه</h3>
+                                        <p class="text-text-secondary mb-4">
+                                            سلام وروره! زه د الجبرا د مساواتو په حل کولو کې ستونزه لرم. کولی شئ مرسته وکړئ؟
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <button class="flex items-center space-x-1 text-text-secondary hover:text-primary transition-colors">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                                    </svg>
+                                                    <span>۱۵</span>
+                                                </button>
+                                                <button class="flex items-center space-x-1 text-text-secondary hover:text-primary transition-colors">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h11c.55 0 1-.45 1-1z"/>
+                                                    </svg>
+                                                    <span>۸ ځوابونه</span>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-xs text-success bg-success-50 px-2 py-1 rounded-full">فعال</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Thread 2 -->
+                            <div class="discussion-thread bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-300">
+                                <div class="flex items-start space-x-4">
+                                    <img src="https://images.pixabay.com/photo/2016/11/21/14/53/woman-1845517_1280.jpg" alt="Student Fatima" class="w-12 h-12 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center space-x-2">
+                                                <h4 class="font-semibold text-text-primary">فاطمه احمدي</h4>
+                                                <span class="text-sm text-text-secondary">د ۹ ټولګي زده کوونکې</span>
+                                                <span class="bg-secondary/10 text-secondary px-2 py-1 rounded-full text-xs">ساینس</span>
+                                            </div>
+                                            <span class="text-sm text-text-secondary">۴ ساعته دمخه</span>
+                                        </div>
+                                        <h3 class="text-lg font-semibold text-text-primary mb-2">د کیمیا تجربه</h3>
+                                        <p class="text-text-secondary mb-4">
+                                            زه د اسیدونو او بیسونو تجربه کړې. دا خورا په زړه پورې وه! نور څوک یې هم کړې؟
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <button class="flex items-center space-x-1 text-text-secondary hover:text-primary transition-colors">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                                    </svg>
+                                                    <span>۲۳</span>
+                                                </button>
+                                                <button class="flex items-center space-x-1 text-text-secondary hover:text-primary transition-colors">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h11c.55 0 1-.45 1-1z"/>
+                                                    </svg>
+                                                    <span>۱۲ ځوابونه</span>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-xs text-primary bg-primary-50 px-2 py-1 rounded-full">مشهور</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Mosa's Guidance Thread -->
+                            <div class="discussion-thread bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl p-6 shadow-primary cultural-border">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 rounded-full bg-gradient-primary flex items-center justify-center" style="animation: pulse-glow 3s ease-in-out infinite;">
+                                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                                        </svg>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <div class="flex items-center space-x-2">
+                                                <h4 class="font-semibold text-primary">موسی - ستاسو ښوونکی</h4>
+                                                <span class="bg-accent text-white px-2 py-1 rounded-full text-xs font-semibold">رسمي</span>
+                                            </div>
+                                            <span class="text-sm text-text-secondary">۱ ورځ دمخه</span>
+                                        </div>
+                                        <h3 class="text-lg font-semibold text-text-primary mb-2">د دغه اونۍ د زده کړې لارښوونې</h3>
+                                        <p class="text-text-secondary mb-4">
+                                            سلام زما ګرانو زده کوونکو! دا اونۍ موږ د ریاضۍ او ساینس په برخه کې ځانګړي پام کوو. ستاسو ټولو ته د بریالیتوب غوښتنه کوم!
+                                        </p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <button class="flex items-center space-x-1 text-primary hover:text-primary-600 transition-colors">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                                    </svg>
+                                                    <span>۸۵</span>
+                                                </button>
+                                                <button class="flex items-center space-x-1 text-primary hover:text-primary-600 transition-colors">
+                                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                        <path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h11c.55 0 1-.45 1-1z"/>
+                                                    </svg>
+                                                    <span>۲۸ ځوابونه</span>
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center space-x-2">
+                                                <span class="text-xs text-accent bg-accent-50 px-2 py-1 rounded-full">د موسی لارښوونه</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Online Members -->
+                        <div class="bg-white rounded-2xl p-6 shadow-soft">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4 flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-success rounded-full"></div>
+                                <span>آنلاین غړي (۴۵)</span>
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop" alt="Omar Khan" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-semibold text-text-primary">عمر خان</p>
+                                        <p class="text-xs text-text-secondary">د کمپیوټر زده کړه</p>
+                                    </div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Zainab Ali" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-semibold text-text-primary">زینب علي</p>
+                                        <p class="text-xs text-text-secondary">د ریاضۍ مرسته</p>
+                                    </div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <img src="https://images.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg" alt="Hassan Ahmad" class="w-8 h-8 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    <div class="flex-1">
+                                        <p class="text-sm font-semibold text-text-primary">حسن احمد</p>
+                                        <p class="text-xs text-text-secondary">د ساینس پروژه</p>
+                                    </div>
+                                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                                </div>
+                            </div>
+                            <button class="w-full mt-4 text-primary hover:text-primary-600 text-sm font-semibold">ټول وګورئ</button>
+                        </div>
+                        
+                        <!-- Popular Topics -->
+                        <div class="bg-white rounded-2xl p-6 shadow-soft">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">مشهور موضوعات</h3>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface transition-colors">
+                                    <span class="text-sm text-text-primary">#ریاضي_مرسته</span>
+                                    <span class="text-xs text-text-secondary bg-primary-50 px-2 py-1 rounded-full">۲۸</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface transition-colors">
+                                    <span class="text-sm text-text-primary">#ساینس_تجربې</span>
+                                    <span class="text-xs text-text-secondary bg-secondary-50 px-2 py-1 rounded-full">۱۵</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface transition-colors">
+                                    <span class="text-sm text-text-primary">#کمپیوټر_کورس</span>
+                                    <span class="text-xs text-text-secondary bg-accent-50 px-2 py-1 rounded-full">۱۲</span>
+                                </div>
+                                <div class="flex items-center justify-between p-2 rounded-lg hover:bg-surface transition-colors">
+                                    <span class="text-sm text-text-primary">#د_موسی_مشوره</span>
+                                    <span class="text-xs text-text-secondary bg-primary-50 px-2 py-1 rounded-full">۹</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Community Guidelines -->
+                        <div class="bg-gradient-to-br from-primary-50 to-secondary-50 rounded-2xl p-6 cultural-border">
+                            <h3 class="text-lg font-semibold text-text-primary mb-4">د ټولنې اصول</h3>
+                            <ul class="space-y-2 text-sm text-text-secondary">
+                                <li class="flex items-start space-x-2">
+                                    <svg class="w-4 h-4 text-primary mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    <span>د نورو سره درناوي وکړئ</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <svg class="w-4 h-4 text-primary mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    <span>د زده کړې موضوعاتو ته پام وکړئ</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <svg class="w-4 h-4 text-primary mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    <span>نورو ته مرسته وکړئ</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <svg class="w-4 h-4 text-primary mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    <span>د کورونۍ ارزښتونو درناوي وکړئ</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Study Rooms Tab Content -->
+            <div id="study-rooms-content" class="tab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Active Study Room -->
+                    <div class="card-3d study-room-card rounded-2xl p-6 text-white shadow-primary">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">د ریاضۍ ګروپ</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-white rounded-full notification-badge"></div>
+                                <span class="text-sm">فعال</span>
+                            </div>
+                        </div>
+                        <p class="text-white/90 mb-4">د الجبرا او هندسې د مسائلو حل</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex -space-x-2">
+                                <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Student" class="w-8 h-8 rounded-full border-2 border-white object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <img src="https://images.pixabay.com/photo/2016/11/21/14/53/woman-1845517_1280.jpg" alt="Student" class="w-8 h-8 rounded-full border-2 border-white object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop" alt="Student" class="w-8 h-8 rounded-full border-2 border-white object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div class="w-8 h-8 rounded-full border-2 border-white bg-white/20 flex items-center justify-center">
+                                    <span class="text-xs font-semibold">+۵</span>
+                                </div>
+                            </div>
+                            <span class="text-sm">۸ غړي</span>
+                        </div>
+                        <button class="w-full bg-white text-primary px-4 py-2 rounded-xl font-semibold hover:bg-surface transition-colors">
+                            ګډون وکړئ
+                        </button>
+                    </div>
+                    
+                    <!-- Science Lab Room -->
+                    <div class="card-3d bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-text-primary">د ساینس لابراتوار</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-secondary rounded-full"></div>
+                                <span class="text-sm text-text-secondary">آرام</span>
+                            </div>
+                        </div>
+                        <p class="text-text-secondary mb-4">د کیمیا او فزیک تجربې</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex -space-x-2">
+                                <img src="https://images.pixabay.com/photo/2016/11/18/19/07/happy-1836445_1280.jpg" alt="Student" class="w-8 h-8 rounded-full border-2 border-white object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <img src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Student" class="w-8 h-8 rounded-full border-2 border-white object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div class="w-8 h-8 rounded-full border-2 border-white bg-surface flex items-center justify-center">
+                                    <span class="text-xs font-semibold text-text-secondary">+۲</span>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">۴ غړي</span>
+                        </div>
+                        <button class="w-full bg-secondary text-white px-4 py-2 rounded-xl font-semibold hover:bg-secondary-600 transition-colors">
+                            ګډون وکړئ
+                        </button>
+                    </div>
+                    
+                    <!-- Computer Programming Room -->
+                    <div class="card-3d bg-white rounded-2xl p-6 shadow-soft hover:shadow-primary transition-all duration-300">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-text-primary">د پروګرامنګ ورکشاپ</h3>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-accent rounded-full"></div>
+                                <span class="text-sm text-text-secondary">منځنی</span>
+                            </div>
+                        </div>
+                        <p class="text-text-secondary mb-4">د HTML او CSS زده کړه</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex -space-x-2">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=2940&auto=format&fit=crop" alt="Student" class="w-8 h-8 rounded-full border-2 border-white object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div class="w-8 h-8 rounded-full border-2 border-white bg-surface flex items-center justify-center">
+                                    <span class="text-xs font-semibold text-text-secondary">+۳</span>
+                                </div>
+                            </div>
+                            <span class="text-sm text-text-secondary">۴ غړي</span>
+                        </div>
+                        <button class="w-full bg-accent text-white px-4 py-2 rounded-xl font-semibold hover:bg-accent-600 transition-colors">
+                            ګډون وکړئ
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Create New Room -->
+                <div class="mt-8 text-center">
+                    <button class="bg-primary text-white px-8 py-3 rounded-2xl font-semibold hover:bg-primary-600 transition-all duration-300 hover:scale-105">
+                        نوې د زده کړې خونه جوړه کړئ
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Achievements Tab Content -->
+            <div id="achievements-content" class="tab-content hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Top Achievers -->
+                    <div class="bg-white rounded-2xl p-6 shadow-soft">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6 flex items-center space-x-2">
+                            <svg class="w-6 h-6 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span>د دغه میاشتې ستوري</span>
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-accent-50 to-primary-50">
+                                <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-bold">۱</div>
+                                <img src="https://images.pexels.com/photos/3769021/pexels-photo-3769021.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ahmad Ali" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary">احمد علي</p>
+                                    <p class="text-sm text-text-secondary">۱۲۵۰ ټکي</p>
+                                </div>
+                                <div class="text-accent">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-secondary-50 to-primary-50">
+                                <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold">۲</div>
+                                <img src="https://images.pixabay.com/photo/2016/11/21/14/53/woman-1845517_1280.jpg" alt="Fatima Ahmadi" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary">فاطمه احمدي</p>
+                                    <p class="text-sm text-text-secondary">۱۱۸۰ ټکي</p>
+                                </div>
+                                <div class="text-secondary">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 rounded-xl bg-gradient-to-r from-primary-50 to-accent-50">
+                                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">۳</div>
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2940&auto=format&fit=crop" alt="Omar Khan" class="w-10 h-10 rounded-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary">عمر خان</p>
+                                    <p class="text-sm text-text-secondary">۱۰۹۵ ټکي</p>
+                                </div>
+                                <div class="text-primary">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Achievements -->
+                    <div class="bg-white rounded-2xl p-6 shadow-soft">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6">وروستي لاسته راوړنې</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3 p-3 rounded-xl bg-success-50">
+                                <div class="w-10 h-10 bg-success rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary">د ریاضۍ ماهر</p>
+                                    <p class="text-sm text-text-secondary">احمد علي - ۱۰ مسائل حل کړې</p>
+                                </div>
+                                <span class="text-xs text-success bg-success-100 px-2 py-1 rounded-full">نوی</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 rounded-xl bg-primary-50">
+                                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-4h3v4h2v-7.5c0-.83.67-1.5 1.5-1.5S12 9.67 12 10.5V18h2v-4h3v4h2V10.5c0-2.21-1.79-4-4-4h-3c-2.21 0-4 1.79-4 4V18H4z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary">د ټولنې مرستندوی</p>
+                                    <p class="text-sm text-text-secondary">فاطمه احمدي - ۵ ځوابونه ورکړل</p>
+                                </div>
+                                <span class="text-xs text-primary bg-primary-100 px-2 py-1 rounded-full">نوی</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-3 p-3 rounded-xl bg-secondary-50">
+                                <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M9 2v2H7v2h2v2h2V6h2V4h-2V2H9zm0 8H7v2h2v-2zm4 0v2h2v-2h-2zm-4 4H7v2h2v-2zm4 0v2h2v-2h-2z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-semibold text-text-primary">د ساینس څیړونکی</p>
+                                    <p class="text-sm text-text-secondary">عمر خان - ۳ تجربې بشپړې کړې</p>
+                                </div>
+                                <span class="text-xs text-secondary bg-secondary-100 px-2 py-1 rounded-full">نوی</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Points System -->
+                    <div class="bg-gradient-to-br from-accent-50 to-primary-50 rounded-2xl p-6 cultural-border">
+                        <h3 class="text-xl font-semibold text-text-primary mb-6">د ټکو سیسټم</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-white rounded-xl">
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h11c.55 0 1-.45 1-1z"/>
+                                    </svg>
+                                    <span class="text-sm text-text-primary">د بحث ګډون</span>
+                                </div>
+                                <span class="text-sm font-semibold text-primary">+۵ ټکي</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-white rounded-xl">
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-5 h-5 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                    </svg>
+                                    <span class="text-sm text-text-primary">د ملګري مرسته</span>
+                                </div>
+                                <span class="text-sm font-semibold text-secondary">+۱۰ ټکي</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-white rounded-xl">
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                                    </svg>
+                                    <span class="text-sm text-text-primary">د پروژې بشپړول</span>
+                                </div>
+                                <span class="text-sm font-semibold text-accent">+۲۰ ټکي</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between p-3 bg-white rounded-xl">
+                                <div class="flex items-center space-x-2">
+                                    <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                    </svg>
+                                    <span class="text-sm text-text-primary">د موسی ستاینه</span>
+                                </div>
+                                <span class="text-sm font-semibold text-primary">+۵۰ ټکي</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety & Moderation Notice -->
+    <section class="py-12 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-gradient-to-r from-primary-50 to-secondary-50 rounded-3xl p-8 cultural-border">
+                <div class="flex items-center justify-center mb-4">
+                    <div class="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11.5C15.4,11.5 16,12.4 16,13V16C16,17.4 15.4,18 14.8,18H9.2C8.6,18 8,17.4 8,16V13C8,12.4 8.6,11.5 9.2,11.5V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.7 10.5,10V11.5H13.5V10C13.5,8.7 12.8,8.2 12,8.2Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="text-2xl md:text-3xl font-poppins font-bold text-text-primary mb-4">
+                    خوندي او محترمه ټولنه
+                </h2>
+                <p class="text-lg text-text-secondary mb-6 max-w-2xl mx-auto">
+                    زموږ ټولنه د ټولو زده کوونکو لپاره یو خوندي ځای دی. موږ د اسلامي ارزښتونو او افغاني کلتور درناوي کوو
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-600 transition-colors">
+                        د راپور ورکولو لارښود
+                    </button>
+                    <button class="bg-secondary text-white px-6 py-3 rounded-xl font-semibold hover:bg-secondary-600 transition-colors">
+                        د مور او پلار لپاره معلومات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-text-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L3 7v10c0 5.55 3.84 9.74 9 9.74s9-4.19 9-9.74V7l-9-5z"/>
+                            </svg>
+                        </div>
+                        <span class="text-2xl font-poppins font-bold">Mosa Teach</span>
+                    </div>
+                    <p class="text-white/80 mb-4 max-w-md">
+                        د افغان زده کوونکو لپاره د نړۍ کچې تعلیم - زموږ کلتوري ارزښتونو سره
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">د زده کړې برخې</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="educational_subjects_hub.html" class="hover:text-white transition-colors">مضامین</a></li>
+                        <li><a href="interactive_projects_gallery.html" class="hover:text-white transition-colors">پروژې</a></li>
+                        <li><a href="personal_hobbies_center.html" class="hover:text-white transition-colors">شوقونه</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">ټولنه</h4>
+                    <ul class="space-y-2 text-white/80">
+                        <li><a href="student_community_space.html" class="hover:text-white transition-colors">زده کوونکي</a></li>
+                        <li><a href="mosa_s_wisdom_corner.html" class="hover:text-white transition-colors">د موسی ښه خبرې</a></li>
+                        <li><a href="javascript:void(0)" class="hover:text-white transition-colors">ملاتړ</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center text-white/60">
+                <p>© ۲۰۲۵ Mosa Teach. ټول حقونه خوندي دي.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Help Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button class="bg-accent text-white p-4 rounded-full shadow-primary hover:bg-accent-600 transition-all duration-300 hover:scale-110" title="د مرستې غوښتنه">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/>
+            </svg>
+        </button>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Community tabs functionality
+        document.querySelectorAll('.community-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Remove active class from all tabs
+                document.querySelectorAll('.community-tab').forEach(t => {
+                    t.classList.remove('active', 'bg-primary', 'text-white');
+                    t.classList.add('text-text-secondary', 'hover:bg-surface');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('text-text-secondary', 'hover:bg-surface');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Show target tab content
+                const targetContent = document.getElementById(targetTab + '-content');
+                if (targetContent) {
+                    targetContent.classList.remove('hidden');
+                }
+            });
+        });
+
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards for animation
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Simulate real-time updates
+        setInterval(() => {
+            const onlineCount = document.querySelector('h3 span');
+            if (onlineCount) {
+                const currentCount = parseInt(onlineCount.textContent.match(/\d+/)[0]);
+                const newCount = currentCount + Math.floor(Math.random() * 3) - 1;
+                if (newCount > 0) {
+                    onlineCount.textContent = `آنلاین غړي (${newCount})`;
+                }
+            }
+        }, 30000); // Update every 30 seconds
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
